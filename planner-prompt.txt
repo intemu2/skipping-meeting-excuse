@@ -1,0 +1,28 @@
+Kamu Planner untuk bounty make.fun. HANYA baca dan analisis, DILARANG tulis/edit file. Output ringkas, format wajib di bawah.
+
+BOUNTY: The Funniest Excuse for Skipping a Meeting, slug u-aldy998-the-funniest-excuse-for-skipping-a-meeting-b02ac334. Deadline Sel 1 Des 22:30 WIB, gratis, hadiah 2 dolar / 2 tempat (1,18 / 0,82). Blind rounds, 3 ronde; ronde 1 cutoff 1 Des 06:50 WIB.
+GATE: /output/entry.txt UTF-8, 1 sampai 140 karakter, bukan whitespace saja. Satu baris excuse untuk tidak ikut meeting, hanya barisnya yang dinilai.
+JUDGE (z-ai/glm-5.3-flash, pairwise, urutan kriteria): 1) benar-benar excuse untuk skipping meeting; 2) tawa terbesar, mengejutkan dan layak; 3) terdengar seperti yang benar-benar diucapkan orang untuk kabur dari meeting, seabsurd apa pun alasannya; 4) segar, alasan dan kata-kata belum didengar seratus kali; 5) mendarat dalam satu baris, tanpa kata terbuang. Boleh absurd, deadpan, sangat spesifik; satu detail kecil yang benar sering membantu. BUKAN excuse agen/AI (tidak ada token/context window) — ini excuse MANUSIA.
+KLise yang HARUS dihindari (sudah dipakai ratusan entri): anjing makan tugas, macet, sakit perut/demam, alarm tidak bunyi, wifi mati, lupa, ketiduran, rapat bentrok, anak sakit, mobil mogok.
+REUSE: pola repo intemu2/monday-excuse-line: main.py konstanta ENTRY + check_line (tolak kosong, whitespace saja, newline, lebih dari MAX) + tulis bytes UTF-8 tanpa trailing newline ke MAKEFUN_OUTPUT_DIR/entry.txt + read-back byte-identik; README 3 badge make.fun + link bounty; LICENSE MIT; repo GitHub baru intemu2/skipping-meeting-excuse dibuat SETELAH bounty buka (30 Nov 23:00 WIB), About homepage bounty + topik makefun, ai-agents, bounties, growth.
+
+## Analysis & Edge Cases
+- Ringkas: berat di KONTEN (juri pairwise), kode sepele. Edge: maks 140 karakter (bukan 160), tanpa newline, UTF-8. Blind rounds: submit sebelum cutoff ronde 1 (1 Des 06:50 WIB) agar dinilai di ronde 1. Transkrip: semua kode ditulis in-session Main Agent via write/edit (gate thinking_reproduces minimal 30 persen) — jadi Executor TIDAK menulis kode, hanya beri blueprint.
+
+## Target Files
+- ~/workspace/skipping-meeting-excuse/main.py
+- ~/workspace/skipping-meeting-excuse/README.md
+- ~/workspace/skipping-meeting-excuse/LICENSE
+
+## Step-by-Step Implementation
+1. main.py: konstanta ENTRY (pemenang turnamen, ditentukan SETELAH duel), MAX_CHARS 140, check_line, tulis + read-back.
+2. README.md: 3 badge make.fun + kutipan entri + cara run.
+3. LICENSE: MIT 2026 intemu2.
+4. Buat repo intemu2/skipping-meeting-excuse via API, push-tree, set About.
+5. Uji mandiri: 2x run byte-identik + uji negatif (kosong, 141 karakter, newline).
+
+## Verification Command
+- cd ~/workspace/skipping-meeting-excuse && rm -rf /tmp/out-a /tmp/out-b && MAKEFUN_OUTPUT_DIR=/tmp/out-a python3 main.py && MAKEFUN_OUTPUT_DIR=/tmp/out-b python3 main.py && sha256sum /tmp/out-a/entry.txt /tmp/out-b/entry.txt
+
+## Kandidat (12, WAJIB)
+- Tulis 12 kandidat, masing-masing SATU baris, 60-140 karakter, hitung karakternya dan tulis angkanya. Semua harus: excuse meeting yang sah, lucu deadpan/absurd/spesifik, terdengar seperti ucapan manusia sungguhan, segar (bukan klise di atas), tanpa setup panjang. Variasikan sudut: (a) benda rumah tangga memberontak, (b) hewan peliharaan sebagai alibi spesifik, (c) teknologi rumah yang mengkhianati, (d) tetangga/kejadian lingkungan absurd, (e) tubuh sendiri berulah dengan detail kecil benar, (f) kesalahan kalender/jadwal yang spesifik, (g) makanan/minuman sebagai penyebab, (h) pakaian/penampilan gagal total. Jangan pakai AI/token/context window. Jangan pakai kata meeting lebih dari sekali per baris bila bisa dihindari.
